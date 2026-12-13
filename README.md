@@ -100,4 +100,4 @@ Built by [Dev Belani](https://github.com/Dev-belani15).
 
 ## License
 
-No license has been added yet. All rights are reserved unless a license is added to this repository.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

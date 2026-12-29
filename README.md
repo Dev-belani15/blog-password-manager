@@ -1,5 +1,7 @@
 # Blog Password Manager — Encrypted Credential Vault
 
+[![Build and checks](https://github.com/Dev-belani15/blog-password-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-belani15/blog-password-manager/actions/workflows/ci.yml)
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
@@ -110,3 +112,7 @@ Built by [Dev Belani](https://github.com/Dev-belani15).
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## Project guidelines
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)

@@ -1,4 +1,4 @@
-# Blog Password Manager
+# Blog Password Manager — Encrypted Credential Vault
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
@@ -6,7 +6,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
 ![Encryption](https://img.shields.io/badge/AES--256--GCM-Encrypted-red)
 
-An internal web application for securely managing WordPress blog credentials with **two-key public-key envelope encryption** (`RSA-3072` + `Ed25519` + `scrypt` + `AES-256-GCM`). Passwords are stored encrypted only — never in plaintext — and are revealed only to authorised users holding the right key.
+An internal web application for securely managing WordPress blog credentials with **two-key public-key envelope encryption** (`RSA-3072` + `Ed25519` + `scrypt` + `AES-256-GCM`). The vault is designed to store encrypted credential payloads and reveal them only through the authorized read-key workflow. Review deployment controls before storing production credentials.
 
 ## Features
 
@@ -21,18 +21,25 @@ An internal web application for securely managing WordPress blog credentials wit
 
 Out of scope for the MVP: WordPress auto-login, password reset/sync, and export/delete.
 
+## Architecture
+
+- **React client:** invitation-driven UI, role-specific screens and credential lookup workflows.
+- **Express API:** request validation, authentication, authorization and audit operations.
+- **Vault layer:** envelope encryption and separated read/write keys.
+- **Storage:** Supabase PostgreSQL in deployment or local SQLite for development.
+
 ## Quick start (local mode)
 
 1. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 2. Initialise the cryptographic vault and create the first administrator:
 
    ```bash
-   npm run vault:setup -- --admin-email=admin@company.com --admin-password=YOUR_ADMIN_PASSWORD
+   npm run vault:setup -- --admin-email=admin@example.invalid --admin-password=REPLACE_WITH_A_UNIQUE_LOCAL_PASSWORD
    ```
 
    Save the printed **Read Key** and **Write Key** in separate offline custodian locations. They are never stored in the database.
@@ -89,6 +96,8 @@ npm run build
 See [docs/DEPLOYMENT_AND_ADMIN_GUIDE.md](docs/DEPLOYMENT_AND_ADMIN_GUIDE.md) for deployment, key rotation, backup/restore, and security operations.
 
 ## Security notes
+
+This is an internal application project, not a certification of security. Complete an independent security review before deploying a live credential vault. Keep private credentials, database dumps and key files outside Git. Do not reuse development passwords. Set production secrets through a private runtime configuration.
 
 - Never commit real keys, passwords or `.env` files — `.env.example` contains placeholders only.
 - Keep the Read Key and Write Key offline, in separate custodian locations.
